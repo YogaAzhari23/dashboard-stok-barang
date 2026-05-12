@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stok Barang - Dashboard Inventaris</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="login-container">
+        <div class="login-card">
+            <div class="logo">
+                <i class="fas fa-boxes-stacked"></i>
+                <span>StokBarang</span>
+            </div>
+            <h2>Selamat Datang</h2>
+            <p>Silakan masuk untuk mengelola stok</p>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" placeholder="admin" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="admin123" required>
+                </div>
+                <button type="submit" class="submit-btn">Masuk</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="dashboard-wrapper" style="display: none;">
+        <div class="container">
+            <aside class="sidebar">
+                <div class="logo">
+                    <i class="fas fa-boxes-stacked"></i>
+                    <span>StokBarang</span>
+                </div>
+                <nav class="side-nav">
+                    <div class="nav-item active" onclick="nav('home', this)">
+                        <i class="fas fa-home"></i> <span>Dashboard</span>
+                    </div>
+                    <div class="nav-item" onclick="nav('barang', this)">
+                        <i class="fas fa-box"></i> <span>Data Barang</span>
+                    </div>
+                    <div class="nav-item" onclick="nav('riwayat', this)">
+                        <i class="fas fa-history"></i> <span>Riwayat</span>
+                    </div>
+                    <div class="nav-item" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> <span>Keluar</span>
+                    </div>
+                </nav>
+                <div class="user-profile">
+                    <div class="avatar">TS</div>
+                    <div class="user-info">
+                        <p class="name">Toko Sederhana</p>
+                        <p class="role">Pemilik</p>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="main-wrapper">
+                <header class="top-header">
+                    <div class="mobile-header">
+                        <i class="fas fa-bars"></i>
+                        <h1 id="mobile-title">Stok Barang</h1>
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="desktop-header">
+                        <h1 id="page-title">Dashboard Stok</h1>
+                        <div class="header-actions">
+                            <i id="theme-toggle" class="fas fa-moon theme-toggle"></i>
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" placeholder="Cari barang...">
+                            </div>
+                            <i class="fas fa-bell notification"></i>
+                        </div>
+                    </div>
+                </header>
+
+                <main id="content-area">
+                    <section id="home-view">
+                        <div class="stats-grid">
+                            <div class="stat-card blue">
+                                <div class="stat-icon"><i class="fas fa-box"></i></div>
+                                <div class="stat-details">
+                                    <p>Total Jenis Barang</p>
+                                    <h3>8 Jenis</h3>
+                                </div>
+                            </div>
+                            <div class="stat-card green">
+                                <div class="stat-icon"><i class="fas fa-layer-group"></i></div>
+                                <div class="stat-details">
+                                    <p>Total Stok Item</p>
+                                    <h3>156 Item</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-grid">
+                            <div class="quick-btns">
+                                <button onclick="nav('barang', this)">
+                                    <i class="fas fa-box-open"></i>
+                                    <span>Data Barang</span>
+                                </button>
+                                <button onclick="openModal('masuk')">
+                                    <i class="fas fa-arrow-down" style="color: var(--success);"></i>
+                                    <span>Stok Masuk</span>
+                                </button>
+                                <button onclick="openModal('keluar')">
+                                    <i class="fas fa-arrow-up" style="color: var(--warning);"></i>
+                                    <span>Stok Keluar</span>
+                                </button>
+                                <button onclick="nav('riwayat', this)">
+                                    <i class="fas fa-clock" style="color: #a855f7;"></i>
+                                    <span>Riwayat</span>
+                                </button>
+                            </div>
+
+                            <div class="warning-panel">
+                                <div class="panel-header">
+                                    <h3>Stok Menipis</h3>
+                                    <a href="#" onclick="nav('barang', this)">Lihat Semua</a>
+                                </div>
+                                <div class="item-list">
+                                    <div class="list-row">
+                                        <div class="row-icon"><i class="fas fa-box"></i></div>
+                                        <div class="row-info">
+                                            <p class="name">Perisa Buah</p>
+                                            <p class="count danger">Stok: 5</p>
+                                        </div>
+                                        <i class="fas fa-chevron-right"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+            </div>
+
+            <nav class="mobile-nav">
+                <div class="m-nav-item active" onclick="nav('home', this)">
+                    <i class="fas fa-home"></i><span>Home</span>
+                </div>
+                <div class="m-nav-item" onclick="nav('barang', this)">
+                    <i class="fas fa-box"></i><span>Barang</span>
+                </div>
+                <div class="m-nav-item" onclick="nav('riwayat', this)">
+                    <i class="fas fa-history"></i><span>Riwayat</span>
+                </div>
+                <div class="m-nav-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i><span>Keluar</span>
+                </div>
+            </nav>
+
+            <button class="fab-mobile" onclick="openModal('tambah')">+</button>
+        </div>
+    </div>
+
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2 id="modal-title">Tambah Barang</h2>
+                <i class="fas fa-times" onclick="closeModal()"></i>
+            </div>
+            <form id="main-form">
+                <div class="form-group">
+                    <label>Nama Barang</label>
+                    <input type="text" placeholder="Masukkan nama barang..." required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Harga (Rp)</label>
+                        <input type="number" placeholder="Harga" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Stok</label>
+                        <input type="number" placeholder="Jumlah" required>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">Simpan Data</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
